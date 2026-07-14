@@ -1,0 +1,33 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>{{ title }}</h1>
+      <p class="subtitle">View and record account transactions</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="openModal()">+ Add Transaction</button>
+  </header>
+
+  <main class="page-content">
+    <div class="banner banner-error" *ngIf="loadError">
+      {{ loadError }}
+      <button type="button" class="link-button" (click)="loadTransactions()">Retry</button>
+    </div>
+
+    <div class="banner banner-success" *ngIf="successMessage" role="status">
+      {{ successMessage }}
+      <button type="button" class="link-button success-dismiss" (click)="dismissSuccess()">Dismiss</button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading; else tableBlock">Loading transactions...</div>
+
+    <ng-template #tableBlock>
+      <app-transaction-table [transactions]="transactions"></app-transaction-table>
+    </ng-template>
+  </main>
+
+  <app-add-transaction-modal
+    *ngIf="isModalOpen"
+    (closed)="closeModal()"
+    (submitted)="handleCreateTransaction($event)"
+  ></app-add-transaction-modal>
+</div>

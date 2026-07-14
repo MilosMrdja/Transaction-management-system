@@ -1,0 +1,81 @@
+<div class="table-wrapper">
+  <table class="transaction-table" *ngIf="transactions.length > 0; else emptyState">
+    <thead>
+      <tr>
+        <th>
+          <button
+            type="button"
+            class="sort-button"
+            [attr.aria-label]="sortLabel('transactionDate') + ' by transaction date'"
+            (click)="sortBy('transactionDate')"
+          >
+            Transaction Date <span class="sort-icon">{{ sortIcon('transactionDate') }}</span>
+          </button>
+        </th>
+        <th>Account Number</th>
+        <th>
+          <button
+            type="button"
+            class="sort-button"
+            [attr.aria-label]="sortLabel('accountHolderName') + ' by account holder name'"
+            (click)="sortBy('accountHolderName')"
+          >
+            Account Holder Name <span class="sort-icon">{{ sortIcon('accountHolderName') }}</span>
+          </button>
+        </th>
+        <th>
+          <button
+            type="button"
+            class="sort-button"
+            [attr.aria-label]="sortLabel('amount') + ' by amount'"
+            (click)="sortBy('amount')"
+          >
+            Amount <span class="sort-icon">{{ sortIcon('amount') }}</span>
+          </button>
+        </th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let transaction of paginatedTransactions; trackBy: trackByTransactionId">
+        <td>{{ transaction.transactionDate }}</td>
+        <td>{{ transaction.accountNumber }}</td>
+        <td>{{ transaction.accountHolderName }}</td>
+        <td class="amount-cell">{{ formatCurrency(transaction.amount) }}</td>
+        <td>
+          <span [class]="statusClass(transaction.status)">{{ transaction.status }}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination" *ngIf="transactions.length > pageSize">
+    <span class="pagination-summary">
+      Showing {{ showingFrom }}-{{ showingTo }} of {{ transactions.length }}
+    </span>
+
+    <div class="pagination-actions">
+      <button
+        type="button"
+        class="pagination-button"
+        [disabled]="safeCurrentPage === 1"
+        (click)="goToPreviousPage()"
+      >
+        Previous
+      </button>
+      <span class="pagination-page">Page {{ safeCurrentPage }} of {{ totalPages }}</span>
+      <button
+        type="button"
+        class="pagination-button"
+        [disabled]="safeCurrentPage === totalPages"
+        (click)="goToNextPage()"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <p class="empty-state">No transactions yet. Click "Add Transaction" to create one.</p>
+  </ng-template>
+</div>
